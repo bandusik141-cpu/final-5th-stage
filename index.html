@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Финал</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+    color: #111;
+    font-family: monospace;
+    height: 100%;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+button {
+    background: transparent;
+    border: 2px solid #111;
+    padding: 14px 28px;
+    font-family: monospace;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #111;
+    color: #f5f5f5;
+}
+
+#text {
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 1.5s;
+    max-width: 600px;
+}
+
+a.final-link {
+    margin-top: 40px;
+    display: inline-block;
+    padding: 14px 28px;
+    border: 2px solid #111;
+    text-decoration: none;
+    color: #111;
+    font-size: 16px;
+}
+
+a.final-link:hover {
+    background: #111;
+    color: #f5f5f5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <button id="startBtn">НАЧАТЬ ФИНАЛ</button>
+    <div id="text"></div>
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const textEl = document.getElementById("text");
+
+const phrases = [
+    "Ты дошёл до конца.",
+    "Это был путь.",
+    "Где-то нужно было думать.",
+    "Где-то искать.",
+    "Где-то слушать.",
+    "А где-то просто остановиться.",
+    "Этот финал не про квест.",
+    "Он про вас."
+];
+
+startBtn.onclick = () => {
+    startBtn.remove();
+    showWaiting();
+};
+
+function showWaiting() {
+    textEl.textContent = "Просто подожди.";
+    textEl.style.opacity = 1;
+
+    setTimeout(() => {
+        textEl.style.opacity = 0;
+        setTimeout(showPhrases, 2000);
+    }, 30000); // 30 секунд ожидания
+}
+
+let index = 0;
+
+function showPhrases() {
+    if (index >= phrases.length) {
+        showFinalLink();
+        return;
+    }
+
+    textEl.textContent = phrases[index];
+    textEl.style.opacity = 1;
+
+    setTimeout(() => {
+        textEl.style.opacity = 0;
+        index++;
+        setTimeout(showPhrases, 2000);
+    }, 3500);
+}
+
+function showFinalLink() {
+    document.querySelector(".container").innerHTML = `
+        <div style="font-size:18px; max-width:600px;">
+            Спасибо, что дошёл до самого конца.
+        </div>
+
+        <a class="final-link"
+           href="https://docs.google.com/document/d/1U3YLXISSu9gUaOUXuZ3KeYWeBmirB2JFtWSUy37ipi8/edit?usp=drivesdk"
+           target="_blank">
+            ОТКРЫТЬ ФИНАЛ
+        </a>
+    `;
+}
+</script>
+
+</body>
+</html>
